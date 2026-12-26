@@ -1,0 +1,82 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+.vs/
+
+# Test/run artifacts
+*.log
+results/
+
+# Run reports hold full paths from the computer that made them
+run-report.*
+
+# Native agent build output (built by src/BrokerTestKit.AgentNative/build-native.bat)
+build/native/
+
+# ---------------------------------------------------------------------------
+# MAK licensed / vendor files - not in this repository. Anyone cloning it
+# supplies them from their own MAK install; see SETUP.md.
+#
+# These are redistributable only under MAK's licence, and the sample FOMs
+# below are modified copies of MAK-shipped files, so they inherit that status.
+# ---------------------------------------------------------------------------
+lib/vrlink/
+*.lic
+
+config/MAK-RPR1-1-1.fed
+config/HLAstandardMIM.xml
+config/RPR_FOM_v2.0_1516-2010.xml
+
+# Sample FOMs derived from MAK-shipped FOMs (see SETUP.md)
+config/BTK-CustomRPR1.fed
+config/BTK-CustomRPR1.omt
+config/BTK-CustomRPR2.xml
+
+# Private notes and local lists. Never committed.
+/.private/
+
+# Local Claude Code files
+/.claude/
+
+# GUI workspace: the app keeps its database and imported FOMs beside the exe.
+# Those are under bin/ and already ignored, but be explicit - they contain
+# copies of the licensed FOMs above.
+*.db
+*.db-wal
+*.db-shm
+assets/
+rti/
+
+# ---------------------------------------------------------------------------
+# EVERYTHING FOM- OR RTI-DERIVED IS EXCLUDED.
+#
+# Not only the FOM files themselves. A generated CSV template carries the FOM's
+# attribute names, datatypes and BYTE OFFSETS; an agent script names the
+# attributes and the .fed it joins with. That is the FOM's structure
+# in another format, so it is excluded on the same grounds.
+#
+# The repo therefore holds CODE and DOCS. Data comes from your own install -
+# see SETUP.md.
+# ---------------------------------------------------------------------------
+
+# RID files - RTI configuration, derived from MAK's shipped rids
+*.mtl
+
+# Every FOM, including FOM modules
+*.fed
+*.omt
+config/**/*.xml
+
+# The broker's FOM module list, made from its own configuration (see SETUP.md)
+config/bridge-fom-modules.txt
+
+# Test data and generated templates - carry FOM attribute names and offsets
+/*.csv
+tests/*.csv
+tests/cases/
+tests/templates/
+
+# Native agent scripts - name attributes and their byte values
+tests/native/*.txt

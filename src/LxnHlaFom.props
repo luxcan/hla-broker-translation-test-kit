@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!--
+    The shared FOM library, built from source in a clone of hla-fom-lib beside this repository.
+    Set LxnHlaFomRoot (an absolute path) for a clone anywhere else. Imported by every project that
+    uses the library's types: a non-SDK project does not see its references' references. It is not
+    in the .sln, because a solution path cannot use the property.
+  -->
+  <PropertyGroup>
+    <LxnHlaFomRoot Condition="'$(LxnHlaFomRoot)' == ''">$(MSBuildThisFileDirectory)..\..\hla-fom-lib\</LxnHlaFomRoot>
+    <_LxnHlaWireProject>$([MSBuild]::NormalizePath('$(LxnHlaFomRoot)', 'src\Lxn.Hla.Fom.Wire\Lxn.Hla.Fom.Wire.csproj'))</_LxnHlaWireProject>
+    <_LxnHlaFomProject>$([MSBuild]::NormalizePath('$(LxnHlaFomRoot)', 'src\Lxn.Hla.Fom\Lxn.Hla.Fom.csproj'))</_LxnHlaFomProject>
+    <!-- AnyCPU, as every other user of the clone builds it. Its style rules are written for a newer
+         compiler than Visual Studio 2022's and would fail this build; they are checked in its own. -->
+    <_LxnHlaFomBuild>Platform=AnyCPU;EnforceCodeStyleInBuild=false</_LxnHlaFomBuild>
+    <!-- A non-SDK project with no packages of its own is skipped by restore, and its references with it. -->
+    <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(_LxnHlaWireProject)">
+      <Name>Lxn.Hla.Fom.Wire</Name>
+      <AdditionalProperties>$(_LxnHlaFomBuild)</AdditionalProperties>
+    </ProjectReference>
+    <ProjectReference Include="$(_LxnHlaFomProject)">
+      <Name>Lxn.Hla.Fom</Name>
+      <AdditionalProperties>$(_LxnHlaFomBuild)</AdditionalProperties>
+    </ProjectReference>
+  </ItemGroup>
+  <Target Name="CheckLxnHlaFom" BeforeTargets="ResolveProjectReferences" Condition="!Exists('$(_LxnHlaWireProject)')">
+    <Error Text="Lxn.Hla.Fom.Wire not found at '$(_LxnHlaWireProject)'. Clone hla-fom-lib beside this repository, or set LxnHlaFomRoot." />
+  </Target>
+</Project>
